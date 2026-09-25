@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { signSession } from "../../lib/sessionToken";
 
 export const POST: APIRoute = async ({ request, cookies, redirect }) => {
   const form = await request.formData();
@@ -12,7 +13,7 @@ export const POST: APIRoute = async ({ request, cookies, redirect }) => {
     return redirect("/login?error=1");
   }
 
-  cookies.set("study_session", "authenticated", {
+  cookies.set("study_session", signSession(), {
     httpOnly: true,
     secure: import.meta.env.PROD,
     sameSite: "lax",
