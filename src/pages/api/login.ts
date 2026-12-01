@@ -1,18 +1,19 @@
 import type { APIRoute } from "astro";
+import { signSession } from "../../lib/sessionToken";
 
 export const POST: APIRoute = async ({ request, cookies, redirect }) => {
   const form = await request.formData();
   const email = form.get("email")?.toString() ?? "";
   const password = form.get("password")?.toString() ?? "";
 
-  const validEmail = import.meta.env.STUDY_EMAIL;
-  const validPassword = import.meta.env.STUDY_PASSWORD;
+  const validEmail = process.env.STUDY_EMAIL ?? import.meta.env.STUDY_EMAIL;
+  const validPassword = process.env.STUDY_PASSWORD ?? import.meta.env.STUDY_PASSWORD;
 
   if (email !== validEmail || password !== validPassword) {
     return redirect("/login?error=1");
   }
 
-  cookies.set("study_session", "authenticated", {
+  cookies.set("study_session", signSession(), {
     httpOnly: true,
     secure: import.meta.env.PROD,
     sameSite: "lax",

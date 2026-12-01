@@ -1,4 +1,5 @@
 import { defineMiddleware } from "astro:middleware";
+import { verifySession } from "./lib/sessionToken";
 
 const PUBLIC_PATHS = ["/login", "/api/login", "/api/logout"];
 
@@ -15,7 +16,7 @@ export const onRequest = defineMiddleware((context, next) => {
   }
 
   const session = context.cookies.get("study_session");
-  if (session?.value !== "authenticated") {
+  if (!verifySession(session?.value)) {
     return context.redirect("/login");
   }
 
