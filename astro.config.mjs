@@ -1,11 +1,11 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import preact from "@astrojs/preact";
-import vercel from "@astrojs/vercel";
+import node from "@astrojs/node";
 
 export default defineConfig({
   output: "server",
-  adapter: vercel(),
+  adapter: node({ mode: "standalone" }),
   integrations: [preact()],
   markdown: {
     shikiConfig: {

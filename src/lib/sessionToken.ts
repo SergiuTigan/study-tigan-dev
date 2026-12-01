@@ -10,7 +10,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days, matches the cookie's own maxAge
 
 function secret(): string {
-  const s = import.meta.env.STUDY_SESSION_SECRET;
+  const s = process.env.STUDY_SESSION_SECRET ?? import.meta.env.STUDY_SESSION_SECRET;
   if (!s) throw new Error("STUDY_SESSION_SECRET is not set");
   return s;
 }

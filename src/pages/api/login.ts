@@ -6,8 +6,8 @@ export const POST: APIRoute = async ({ request, cookies, redirect }) => {
   const email = form.get("email")?.toString() ?? "";
   const password = form.get("password")?.toString() ?? "";
 
-  const validEmail = import.meta.env.STUDY_EMAIL;
-  const validPassword = import.meta.env.STUDY_PASSWORD;
+  const validEmail = process.env.STUDY_EMAIL ?? import.meta.env.STUDY_EMAIL;
+  const validPassword = process.env.STUDY_PASSWORD ?? import.meta.env.STUDY_PASSWORD;
 
   if (email !== validEmail || password !== validPassword) {
     return redirect("/login?error=1");
